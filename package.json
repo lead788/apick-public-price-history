@@ -1,0 +1,25 @@
+{
+  "name": "apick-public-price-history",
+  "version": "1.0.0",
+  "description": "공동주택 공시가격 추이 — PNU 로 연도별 공시가격·㎡당 가격·증감률을 표로 만들고 추세와 연평균 상승률을 요약합니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "public-price-history": "bin/public-price-history.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/public-price-history.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "public-price",
+    "valuation"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}

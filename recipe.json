@@ -1,0 +1,90 @@
+{
+  "id": "apick-public-price-history",
+  "bin": "public-price-history",
+  "title": "공동주택 공시가격 추이",
+  "description": "PNU 로 연도별 공시가격·㎡당 가격·증감률을 표로 만들고 추세와 연평균 상승률을 요약합니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "digits"
+  },
+  "options": [
+    {
+      "name": "year",
+      "help": "기준 연도",
+      "required": true
+    },
+    {
+      "name": "years",
+      "help": "조회 연수",
+      "default": "3"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/public_price",
+      "params": {
+        "pnu": "{input}",
+        "stdrYear": "{opt.year}",
+        "priceType": "apart",
+        "priceYears": "{opt.years}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "연도",
+      "path": [
+        "year"
+      ]
+    },
+    {
+      "name": "공시가격",
+      "path": [
+        "price_total"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "면적(㎡)",
+      "path": [
+        "area_sqm"
+      ]
+    },
+    {
+      "name": "㎡당 가격",
+      "path": [
+        "price_per_sqm"
+      ],
+      "fmt": "won"
+    },
+    {
+      "name": "증감률",
+      "path": [
+        "change_pct"
+      ],
+      "fmt": "pct"
+    },
+    {
+      "name": "추세",
+      "path": [
+        "summary.trend"
+      ],
+      "scope": "root"
+    },
+    {
+      "name": "연평균 상승률",
+      "path": [
+        "summary.cagr_pct"
+      ],
+      "fmt": "pct",
+      "scope": "root"
+    }
+  ],
+  "rows": {
+    "path": [
+      "series"
+    ]
+  }
+}
