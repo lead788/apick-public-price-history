@@ -39,6 +39,7 @@ node bin/public-price-history.mjs examples/sample.txt --out result.csv --year 20
 | --- | --- | --- |
 | `--year` | 기준 연도 | 필수 |
 | `--years` | 조회 연수 | `3` |
+| `--kind` | 공시가격 종류 apart(공동주택)·land(토지) | `apart` |
 | `--out <파일>` | 결과 저장. 확장자(csv·json·md·html)로 형식 결정 | 표준 출력 |
 | `--format <형식>` | csv · json · md · html | `md` |
 | `--dry-run` | 호출하지 않고 요청 계획만 출력 | - |

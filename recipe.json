@@ -18,6 +18,11 @@
       "name": "years",
       "help": "조회 연수",
       "default": "3"
+    },
+    {
+      "name": "kind",
+      "help": "공시가격 종류 apart(공동주택)·land(토지)",
+      "default": "apart"
     }
   ],
   "steps": [
@@ -27,7 +32,7 @@
       "params": {
         "pnu": "{input}",
         "stdrYear": "{opt.year}",
-        "priceType": "apart",
+        "priceType": "{opt.kind}",
         "priceYears": "{opt.years}"
       }
     }
